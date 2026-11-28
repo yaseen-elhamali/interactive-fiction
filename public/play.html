@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Play - Interactive Fiction</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Interactive Fiction</a>
+      <a href="index.html">All stories</a>
+    </header>
+
+    <main class="player">
+      <p id="story" class="muted"></p>
+      <h1 id="title" tabindex="-1">Play</h1>
+      <div id="body"></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="choices" class="choices"></div>
+    </main>
+
+    <script type="module" src="js/play.js"></script>
+  </body>
+</html>

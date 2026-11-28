@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stories - Interactive Fiction</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Interactive Fiction</a>
+    </header>
+
+    <main>
+      <h1>Stories</h1>
+
+      <form id="filters" class="row">
+        <div>
+          <label for="q">Search a title</label>
+          <input id="q" name="q" type="search" />
+        </div>
+        <div>
+          <label for="published">Show</label>
+          <select id="published" name="published">
+            <option value="">All stories</option>
+            <option value="true">Published</option>
+            <option value="false">Drafts</option>
+          </select>
+        </div>
+        <button type="submit">Filter</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ul id="stories" class="cards"></ul>
+
+      <nav id="pager" class="row" aria-label="Pages">
+        <button id="prev" type="button">Previous</button>
+        <span id="page-info"></span>
+        <button id="next" type="button">Next</button>
+      </nav>
+
+      <section class="panel">
+        <h2>New story</h2>
+        <form id="create">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="100" />
+          <label for="summary">Summary</label>
+          <textarea id="summary" name="summary" rows="2" maxlength="500"></textarea>
+          <button type="submit">Create the story</button>
+          <p id="create-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="js/list.js"></script>
+  </body>
+</html>
