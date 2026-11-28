@@ -49,6 +49,11 @@ function render(scene, scenes) {
   const items = scene.choicesFrom.map((choice) => {
     const li = el("li");
     li.append(el("strong", choice.label), " → " + choice.toScene.title + " ");
+    const edit = el("button", "Edit", "secondary small");
+    edit.type = "button";
+    edit.setAttribute("aria-label", `Edit the choice ${choice.label}`);
+    edit.addEventListener("click", () => editChoice(choice, edit));
+    li.append(edit, " ");
     const remove = el("button", "Delete", "danger small");
     remove.type = "button";
     remove.setAttribute("aria-label", `Delete the choice ${choice.label}`);
@@ -96,7 +101,20 @@ choiceForm.addEventListener("submit", async (event) => {
   }
   button.disabled = false;
 });
+async function editChoice(choice, button) {
+  const label = prompt("New text for this choice:", choice.label);
+  if (label === null) return;
 
+  button.disabled = true;
+  setStatus(choicesStatus, "Saving the choice…", "loading");
+  try {
+    await api(`/choices/${choice.id}`, "PATCH", { label });
+    await load();
+  } catch (error) {
+    setStatus(choicesStatus, "Could not edit the choice: " + error.message, "error");
+    button.disabled = false;
+  }
+}
 async function deleteChoice(choiceId, button) {
   button.disabled = true;
   setStatus(choicesStatus, "Deleting the choice…", "loading");
