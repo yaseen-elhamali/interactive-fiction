@@ -215,3 +215,18 @@ test("a scene that other scenes lead to cannot be deleted (409)", async () => {
   await send("DELETE", `/choices/${choice.id}`);
   assert.equal((await send("DELETE", `/scenes/${target.id}`)).status, 204);
 });
+test("a choice can be edited, but not pointed at another story", async () => {
+  const story = await newStory("Editing choices");
+  const from = await newScene(story.id, "From");
+  const to = await newScene(story.id, "To", true);
+  const choice = await newChoice(from.id, to.id, "Old text");
+
+  const renamed = await send("PATCH", `/choices/${choice.id}`, { label: "New text" });
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.body.label, "New text");
+
+  const other = await newStory("Another story");
+  const foreign = await newScene(other.id, "Elsewhere");
+  const moved = await send("PATCH", `/choices/${choice.id}`, { toSceneId: foreign.id });
+  assert.equal(moved.status, 400);
+});
