@@ -5,7 +5,7 @@ Web Programming 2 project: Node + Express, SQLite through Prisma 7, vanilla Java
 
 A story is a graph: scenes are the nodes, choices are the edges.
 
-**Authors:** TODO name 1, TODO name 2
+**Authors:** Walid, Yaseen
 
 **Video demonstration:** TODO link
 
@@ -30,9 +30,8 @@ npm test          # unit tests + integration tests over HTTP, on a separate test
 
 ## Who did what
 
-TODO: replace with the real split, by name.
 
-|               | TODO name 1                               | TODO name 2                               |
+|               | Walid                               | Yaseen                               |
 | ------------- | ----------------------------------------- | ----------------------------------------- |
 | Database      | `Story`, `Scene`                          | `Choice`, `Playthrough`                   |
 | API           | story and scene CRUD, publishing          | choices, starting and advancing a play    |
@@ -132,7 +131,6 @@ The query string is only used for filtering and paging the list. The story of a 
 
 ## What does not work, or is missing
 
-- A choice cannot be edited from the screen (the API has `PATCH /api/choices/:id`): delete it and create it again.
 - Saving a scene sends a published story back to draft even if only the text changed.
 - Playthroughs are never deleted, except with their story.
 - No bonus feature besides the accessibility basics: no export/import, no graph preview, no "go back" in the player, no deployment.
