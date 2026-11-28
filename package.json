@@ -1,0 +1,21 @@
+{
+  "name": "interactive-fiction",
+  "version": "1.0.0",
+  "description": "Write and play branching stories - Web Programming 2 project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "prisma generate && prisma migrate deploy && node prisma/seed.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  }
+}
